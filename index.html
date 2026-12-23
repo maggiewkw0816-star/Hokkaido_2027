@@ -1,90 +1,120 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eaf5fb">
 <title>北海道冬日旅行 2027</title>
 <style>
-:root{--ink:#244b6a;--blue:#dceffa;--pale:#f2f8fc;--line:#d7e6ef;--accent:#5798c2}
-*{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:#243746;font:16px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}
-header{background:linear-gradient(145deg,#dceffa,#f4f9fd);padding:26px 18px 20px;text-align:center;color:var(--ink)}
-header h1{margin:8px 0 2px;font-size:clamp(25px,6vw,38px)}header p{margin:0;color:#55758c}
-main{max-width:900px;margin:auto;padding:16px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
-button,.tab{border:1px solid var(--line);border-radius:13px;background:white;padding:11px 12px;color:var(--ink);font:inherit;cursor:pointer}
-.tab.active,button.primary{background:#dceffa;border-color:#9fc8e1;font-weight:700}
-.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #244b6a0a}
-h2{font-size:21px;color:var(--ink);margin:4px 0 12px}h3{font-size:17px;color:var(--ink);margin:4px 0}
-input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;margin:4px 0 10px}
-label{font-size:13px;color:#58758a} .row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
-.small{font-size:13px;color:#718696}.money{font-size:27px;font-weight:750;color:var(--ink)}
-.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf2f6}.item:last-child{border:0}
-.item span{flex:1}.done{text-decoration:line-through;color:#91a1ac}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.danger{color:#a43d3d}.hidden{display:none}
-.progress{height:9px;background:#e6f0f6;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:#5798c2}
-footer{text-align:center;color:#8aa0af;font-size:12px;padding:24px}
-@media(min-width:650px){.tabs{grid-template-columns:repeat(5,1fr)}}
-</style></head>
+:root{--ink:#29445a;--muted:#71899a;--blue:#8fc4df;--pale:#edf7fc;--white:#fff;--line:#dcebf2;--pink:#f6e8ec;--gold:#f8f0d9;--shadow:0 6px 22px #4e789015}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf6fc,#f8fbfd 42%,#edf6fa);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC",sans-serif;padding-bottom:90px}
+header{padding:26px 18px 20px;background:linear-gradient(135deg,#d9eff9,#f7fbfd);border-radius:0 0 28px 28px}
+.kicker{font-size:12px;letter-spacing:2px;color:#6b9ab2}.hero h1{font-size:27px;margin:8px 0 4px}.hero p{margin:0;color:var(--muted);font-size:13px}
+.snow{font-size:25px;float:right}.tabs{display:flex;gap:8px;overflow:auto;padding:13px 14px;position:sticky;top:0;background:#f4f9fbed;backdrop-filter:blur(10px);z-index:5}
+.tabs button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:20px;padding:9px 13px;font-size:13px}
+.tabs button.active{background:#5e9fbe;color:#fff;border-color:#5e9fbe}
+main{padding:0 14px;max-width:760px;margin:auto}.panel{display:none}.panel.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}
+h2{font-size:19px;margin:8px 0 12px}h3{font-size:15px;margin:0 0 8px}.muted{color:var(--muted);font-size:12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.pill{font-size:11px;background:var(--pale);color:#5285a0;padding:5px 9px;border-radius:20px}
+.flight{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;padding:12px 0}.time{font-size:27px;font-weight:700}.airport{font-weight:650;font-size:14px}.flight small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.hotel{padding:10px 0;border-bottom:1px solid var(--line)}.hotel:last-child{border:0}
+.daylist{display:flex;gap:7px;overflow:auto;padding:2px 0 12px}.daybtn{border:1px solid var(--line);background:white;border-radius:13px;min-width:48px;padding:9px 6px;color:var(--ink)}.daybtn.active{background:#5e9fbe;color:white}
+.item{border:1px solid var(--line);border-radius:14px;padding:11px;margin:8px 0;background:#fbfdfe}.item p{margin:5px 0;font-size:13px;white-space:pre-wrap}.item .actions{display:flex;gap:7px}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:10px 13px;background:#e8f4fa;color:#315b72;font-weight:600;font-size:13px}
+button.primary{background:#5e9fbe;color:white}.danger{background:#faeeee;color:#a45a61}.small{padding:7px 9px;font-size:12px}
+input,select,textarea{width:100%;border:1px solid #d6e5ec;border-radius:11px;padding:11px;background:#fbfdfe;color:var(--ink);font:inherit;margin:5px 0 10px}
+textarea{min-height:70px;resize:vertical}label{font-size:12px;color:var(--muted);display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.stat{background:#f0f8fc;border-radius:14px;padding:12px}.stat b{font-size:20px;display:block}
+.checkrow{display:flex;align-items:center;gap:9px;padding:9px 2px;border-bottom:1px solid #edf2f5}.checkrow input{width:auto;margin:0}.checkrow.done span{text-decoration:line-through;color:#9aabb5}
+.note{background:#fff8e9;border-radius:13px;padding:11px;font-size:12px;color:#806d45;line-height:1.55}
+footer{text-align:center;color:#8aa0ad;font-size:11px;padding:22px}
+.hidden{display:none!important}
+</style>
+</head>
 <body>
-<header><div>❄ HOKKAIDO · WINTER TRIP 2027</div><h1>北海道冬日物語</h1><p>2027.01.08（五）— 01.15（五）｜Maggie・Judy・CC</p></header>
-<main>
-<nav class="tabs">
-<button class="tab active" data-tab="plan">每日行程</button><button class="tab" data-tab="stay">航班住宿</button><button class="tab" data-tab="money">旅費記帳</button><button class="tab" data-tab="packing">行李準備</button><button class="tab" data-tab="backup">備份還原</button>
+<header>
+ <div class="snow">❄️☃️</div><div class="kicker">HOKKAIDO · WINTER JOURNAL</div>
+ <div class="hero"><h1>北海道冬日旅行 2027</h1><p>2027.01.08 — 01.15　｜　8日7夜・3位同行</p></div>
+</header>
+<nav class="tabs" aria-label="旅行手冊分頁">
+ <button class="active" data-tab="overview">航班住宿</button><button data-tab="itinerary">每日行程</button><button data-tab="expenses">旅行記帳</button><button data-tab="packing">行李清單</button><button data-tab="places">打卡地點</button><button data-tab="backup">備份還原</button>
 </nav>
-<section id="plan">
-<div class="card"><h2>📅 每日行程</h2><label>選擇日期</label><select id="day"></select><div id="daydetail"></div></div>
+<main>
+<section id="overview" class="panel active">
+ <div class="card"><div class="row"><h2>✈️ 航班資料</h2><span class="pill">大灣區航空</span></div>
+  <div class="muted">去程｜1月8日（星期五）｜HB2882</div>
+  <div class="flight"><div><div class="time">08:00</div><div class="airport">香港 HKG</div><small>第二航站樓 T2 · 起飛</small></div><div>✈️<small>直航</small></div><div><div class="time">13:50</div><div class="airport">札幌 CTS</div><small>新千歲機場 · 抵達</small></div></div>
+  <hr style="border:0;border-top:1px solid var(--line)">
+  <div class="muted">回程｜1月15日（星期五）｜HB2883</div>
+  <div class="flight"><div><div class="time">15:00</div><div class="airport">札幌 CTS</div><small>新千歲機場 · 起飛</small></div><div>✈️<small>直航</small></div><div><div class="time">20:30</div><div class="airport">香港 HKG</div><small>第一航站樓 T1 · 抵達</small></div></div>
+  <div class="note">行李額度：每人手提 7 kg + 寄艙 20 kg。航班時間及行李額度按你提供的資料整理，出發前請以航空公司通知為準。</div>
+ </div>
+ <div class="card"><h2>🏨 住宿資料</h2>
+  <div class="hotel"><div class="row"><b>格蘭貝爾札幌酒店</b><span class="pill">4晚</span></div><div class="muted">1月8日–1月12日 · HK$8,555</div></div>
+  <div class="hotel"><div class="row"><b>函館世紀濱海酒店</b><span class="pill">1晚</span></div><div class="muted">1月12日–1月13日 · HK$1,848</div></div>
+  <div class="hotel"><div class="row"><b>格蘭貝爾札幌酒店</b><span class="pill">2晚</span></div><div class="muted">1月13日–1月15日 · HK$3,615</div></div>
+  <div class="stats" style="margin-top:12px"><div class="stat"><span class="muted">住宿總額</span><b>HK$14,018</b></div><div class="stat"><span class="muted">每人平均</span><b>HK$4,672.67</b></div></div>
+ </div>
+ <div class="card"><h2>👥 旅伴</h2><p>Maggie・Judy・CC</p><div class="muted">電子機票編號沒有放入此手冊，以保護個人資料。</div></div>
 </section>
-<section id="stay" class="hidden">
-<div class="card"><h2>✈ 航班資訊</h2><h3>去程｜大灣區航空 HB2882</h3><p>2027年1月8日（星期五）香港 → 札幌新千歲機場</p><p class="small">起飛及抵達時間、航廈、行李限額待補。</p><hr><h3>回程｜大灣區航空 HB2883</h3><p>2027年1月15日（星期五）札幌新千歲機場 → 香港</p><p class="small">起飛及抵達時間、航廈、行李限額待補。</p></div>
-<div class="card"><h2>🏨 住宿安排</h2><p><b>格蘭貝爾札幌酒店</b><br>1/8–1/12｜4晚｜HK$8,555</p><p><b>函館世紀濱海酒店</b><br>1/12–1/13｜1晚｜HK$1,848</p><p><b>格蘭貝爾札幌酒店</b><br>1/13–1/15｜2晚｜HK$3,615</p><hr><div class="money">總住宿費 HK$14,018</div><p class="small">平均每人 HK$4,672.67｜3人、7晚</p></div>
+<section id="itinerary" class="panel">
+ <div class="card"><div class="row"><h2>🗓️ 每日行程</h2><span class="pill">可自行編輯</span></div><div id="dayButtons" class="daylist"></div><div id="dayTitle"></div><div id="schedule"></div><button class="primary" onclick="openScheduleForm()">＋ 新增行程</button></div>
+ <div class="card hidden" id="scheduleForm"><h3 id="scheduleFormTitle">新增行程</h3><input type="hidden" id="scheduleId"><label>時間</label><input id="scheduleTime" placeholder="例如 09:00"><label>地點／活動</label><input id="scheduleName" placeholder="例如 小樽運河"><label>備註</label><textarea id="scheduleNote" placeholder="交通、預約、地址或提醒"></textarea><div class="row"><button onclick="closeScheduleForm()">取消</button><button class="primary" onclick="saveSchedule()">儲存行程</button></div></div>
 </section>
-<section id="money" class="hidden">
-<div class="card"><h2>💰 旅費總覽</h2><div class="money" id="grandtotal">HK$0.00</div><p id="totals" class="small">HKD 0.00 · JPY ¥0</p><label>匯率：1 JPY = HKD</label><input id="rate" type="number" step="0.0001" value="0.053"></div>
-<div class="card"><h2>新增開支</h2><label>日期</label><input id="edate" type="date" value="2027-01-08"><label>項目</label><input id="ename" placeholder="例如：晚餐、JR 車票"><div class="row"><div><label>分類</label><select id="ecat"><option>餐飲</option><option>住宿</option><option>交通</option><option>門票</option><option>伴手禮</option><option>購物</option><option>其他</option></select></div><div><label>付款人</label><select id="payer"><option>Maggie</option><option>Judy</option><option>CC</option></select></div></div><div class="row"><div><label>金額</label><input id="amount" type="number" min="0" step="0.01" placeholder="0"></div><div><label>幣別</label><select id="currency"><option>JPY</option><option>HKD</option></select></div></div><button class="primary" id="addexpense">＋ 新增支出</button></div>
-<div class="card"><h2>支出紀錄</h2><div id="expenses"></div></div>
+<section id="expenses" class="panel">
+ <div class="card"><h2>💰 旅行記帳</h2><div class="stats"><div class="stat"><span class="muted">HKD 總額</span><b id="totalHKD">HK$0</b></div><div class="stat"><span class="muted">JPY 總額</span><b id="totalJPY">¥0</b></div></div><p class="muted">兩種貨幣分開統計；如需換算，可自行輸入匯率參考。</p></div>
+ <div class="card"><h3>新增支出</h3><label>日期</label><input type="date" id="expenseDate" value="2027-01-08"><label>項目</label><input id="expenseItem" placeholder="例如 晚餐"><div class="grid2"><div><label>分類</label><select id="expenseCategory"><option>餐飲</option><option>交通</option><option>購物</option><option>門票</option><option>住宿</option><option>其他</option></select></div><div><label>金額</label><input id="expenseAmount" type="number" min="0" step="0.01" placeholder="0"></div></div><div class="grid2"><div><label>幣別</label><select id="expenseCurrency"><option>HKD</option><option>JPY</option></select></div><div><label>付款人</label><select id="expensePayer"><option>Maggie</option><option>Judy</option><option>CC</option></select></div></div><button class="primary" onclick="addExpense()">加入記帳</button></div>
+ <div class="card"><h3>支出紀錄</h3><div id="expenseList"></div></div>
 </section>
-<section id="packing" class="hidden">
-<div class="card"><h2>🧳 行李準備</h2><div id="packprogress"></div><div class="row"><input id="newitem" placeholder="新增行李項目"><button class="primary" id="additem" style="flex:0 0 auto">新增</button></div><label>分類</label><select id="packcat"><option>重要文件</option><option>衣物</option><option>用品</option><option>電子用品</option><option>個人用品</option><option>其他</option></select><div id="packinglist"></div></div>
+<section id="packing" class="panel">
+ <div class="card"><div class="row"><h2>🧳 行李清單</h2><span class="pill" id="packingCount">0 件已完成</span></div><label>新增物品</label><div class="row"><input id="packingInput" placeholder="例如 暖包、手套" style="margin-bottom:0"><button class="primary" onclick="addPacking()">新增</button></div><div id="packingList" style="margin-top:12px"></div></div>
 </section>
-<section id="backup" class="hidden">
-<div class="card"><h2>💾 資料備份及還原</h2><p>將目前這個瀏覽器儲存的旅費及行李資料匯出成 JSON 檔案。更換手機或瀏覽器前，請先下載備份。</p><div class="actions"><button class="primary" id="export">⬇ 匯出備份 JSON</button><button id="choosefile">⬆ 選擇備份檔還原</button><input id="file" type="file" accept=".json,application/json" class="hidden"></div><p class="small">還原會以備份檔內容取代目前的旅費及行李資料。建議先匯出目前資料再還原。</p><div id="backupmsg" class="small" role="status"></div></div>
-<div class="card"><h3>資料儲存說明</h3><p class="small">資料儲存在目前裝置的瀏覽器中。此模式不會自動同步至其他手機，也不會自動上傳雲端。請妥善保管 JSON 備份檔。</p></div>
+<section id="places" class="panel">
+ <div class="card"><h2>📍 打卡地點</h2><p class="muted">記下想去的景點，抵達後勾選完成。</p><div class="row"><input id="placeInput" placeholder="新增景點，例如 小樽運河" style="margin-bottom:0"><button class="primary" onclick="addPlace()">新增</button></div><div id="placeList" style="margin-top:12px"></div></div>
 </section>
-<footer>❄ HOKKAIDO WINTER DIARY · 個人使用模式</footer>
+<section id="backup" class="panel">
+ <div class="card"><h2>🔐 備份與還原</h2><p>建議每次新增大量記帳或修改行程後，匯出一份 JSON 備份，保存到 iPhone「檔案」或 iCloud Drive。</p><button class="primary" onclick="exportBackup()">匯出全部資料 JSON</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><label>選擇之前匯出的 JSON 備份</label><input type="file" id="importFile" accept=".json,application/json"><button onclick="importBackup()">匯入並還原資料</button><p class="note">匯入會以備份內容取代目前的行程、記帳及清單。匯入前請先匯出目前資料，避免覆蓋。</p><button class="danger" onclick="resetData()">恢復初始資料</button></div>
+ <div class="card"><h3>本機資料提示</h3><p class="muted">資料儲存在目前瀏覽器的本機儲存空間，不會自動同步到其他裝置。若清除 Safari 網站資料、瀏覽器資料或更換裝置，資料可能遺失。請定期匯出 JSON。</p></div>
+</section>
 </main>
+<footer>Made with ❄️ for Hokkaido · 2027</footer>
 <script>
-const KEY='hokkaido-winter-2027-v1';
-const initial={expenses:[],packing:[
-['護照','重要文件'],['機票及酒店預訂資料','重要文件'],['羽絨外套','衣物'],['保暖內衣','衣物'],['防水雪靴','衣物'],['手套、頸巾、冷帽','衣物'],['暖包','用品'],['充電器及充電寶','電子用品'],['轉插及日本 SIM 卡','電子用品'],['個人藥物及護膚品','個人用品']
-].map((x,i)=>({id:i+1,name:x[0],category:x[1],done:false})),rate:0.053};
-let data=load();
-function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return structuredClone(initial)}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
-const days=[
-['1/8（五）','札幌','抵達北海道・札幌初體驗','格蘭貝爾札幌酒店',[['抵達新千歲機場','飛機／JR','待補','入境及領取行李'],['前往札幌市區','JR 快速列車','約40分鐘','前往酒店及寄存行李'],['札幌市區自由活動','步行／地鐵','彈性安排','晚餐及市區觀光']]],
-['1/9（六）','札幌','札幌市區觀光','格蘭貝爾札幌酒店',[['北海道神宮','地鐵／步行','約60分鐘','參拜及欣賞雪景'],['圓山公園','步行','約45分鐘','冬日森林散步'],['大通公園及札幌電視塔','地鐵／步行','約90分鐘','市中心打卡及夜景']]],
-['1/10（日）','小樽','小樽浪漫雪景一日遊','格蘭貝爾札幌酒店',[['札幌前往小樽','JR','約35–50分鐘','前往小樽站'],['堺町通商店街','步行','約90分鐘','玻璃工藝、甜品及購物'],['小樽運河','步行','約45分鐘','運河雪景打卡'],['小樽音樂盒堂','步行','約45分鐘','參觀及購物']]],
-['1/11（一）','小樽','小樽冬日滑雪日','格蘭貝爾札幌酒店',[['前往滑雪場','巴士／接駁車','待確認','確認雪場及接駁'],['滑雪體驗','滑雪場','半天至全天','租借雪具、上課及滑雪'],['返回札幌','巴士／接駁車','待確認','休息及晚餐']]],
-['1/12（二）','洞爺湖','洞爺湖雪景之旅','函館世紀濱海酒店',[['札幌退房','步行','約30分鐘','整理行李及退房'],['札幌前往洞爺湖','JR／巴士','待確認','前往洞爺湖區域'],['洞爺湖觀光','巴士／步行','約2–3小時','湖畔及展望景點'],['前往函館','JR／巴士','待確認','移動至函館並入住']]],
-['1/13（三）','函館／札幌','函館港灣及返回札幌','格蘭貝爾札幌酒店',[['函館朝市','步行','約60分鐘','海鮮早餐及市場探索'],['金森紅磚倉庫','步行／巴士','約60–90分鐘','港灣散步及購物'],['函館山','巴士／纜車','約90分鐘','夜景視天氣安排'],['返回札幌','JR','待確認','長途移動及入住']]],
-['1/14（四）','札幌','札幌最後購物日','格蘭貝爾札幌酒店',[['札幌市區購物','步行／地鐵','約2小時','狸小路及商場'],['二條市場','步行','約60分鐘','海鮮及美食'],['自由活動','步行／地鐵','彈性安排','伴手禮及最後打卡']]],
-['1/15（五）','札幌','整理行李・返回香港','退房／返程',[['酒店退房','步行','待確認','整理行李及退房'],['前往新千歲機場','JR／巴士','約40–50分鐘','預留登機時間'],['HB2883 回程','飛機','航班時間待補','返回香港']]]
+const initialDays=[
+ {date:"1/8",weekday:"五",title:"抵達札幌",items:[{time:"08:00",name:"香港起飛 HB2882",note:"香港 T2 · 大灣區航空"},{time:"13:50",name:"抵達札幌新千歲機場",note:""},{time:"",name:"前往札幌酒店及市區",note:"入住格蘭貝爾札幌酒店"}]},
+ {date:"1/9",weekday:"六",title:"札幌市區",items:[{time:"",name:"札幌市區自由活動",note:"可按需要加入景點及餐廳"}]},
+ {date:"1/10",weekday:"日",title:"小樽一日遊",items:[{time:"",name:"前往小樽",note:"小樽運河、堺町通等，時間待安排"}]},
+ {date:"1/11",weekday:"一",title:"小樽滑雪",items:[{time:"",name:"小樽滑雪日",note:"滑雪場及交通資料待補"}]},
+ {date:"1/12",weekday:"二",title:"洞爺湖",items:[{time:"",name:"前往洞爺湖",note:"當晚入住函館世紀濱海酒店；交通時間待安排"}]},
+ {date:"1/13",weekday:"三",title:"函館",items:[{time:"",name:"函館遊覽",note:"晚上返回札幌，入住格蘭貝爾札幌酒店"}]},
+ {date:"1/14",weekday:"四",title:"札幌自由活動",items:[{time:"",name:"札幌自由活動／購物",note:"可自行編輯"}]},
+ {date:"1/15",weekday:"五",title:"回程",items:[{time:"",name:"退房及前往新千歲機場",note:""},{time:"15:00",name:"札幌起飛 HB2883",note:""},{time:"20:30",name:"抵達香港",note:"香港 T1"}]}
 ];
-const daySel=document.querySelector('#day');days.forEach((d,i)=>daySel.add(new Option(`${d[0]} · ${d[1]}`,i)));
-daySel.addEventListener('change',renderDay);
-function renderDay(){let d=days[+daySel.value];document.querySelector('#daydetail').innerHTML=`<h3>${d[2]}</h3><p class="small">住宿：${d[3]}</p>`+d[4].map((e,i)=>`<div class="item"><span><b>${i+1}. ${e[0]}</b><br><small>${e[1]} · ${e[2]}<br>${e[3]}</small></span></div>`).join('')}
-function money(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
-function renderExpenses(){let h=data.expenses.filter(x=>x.currency==='HKD').reduce((s,x)=>s+x.amount,0),j=data.expenses.filter(x=>x.currency==='JPY').reduce((s,x)=>s+x.amount,0),r=Number(data.rate)||0;document.querySelector('#grandtotal').textContent='HK$'+money(h+j*r);document.querySelector('#totals').textContent=`HKD ${money(h)} · JPY ¥${j.toLocaleString()}`;document.querySelector('#rate').value=data.rate;
-document.querySelector('#expenses').innerHTML=data.expenses.length?data.expenses.map(x=>`<div class="item"><span><b>${esc(x.item)}</b><br><small>${x.date} · ${esc(x.category)} · ${x.payer}</small></span><b>${x.currency==='JPY'?'¥':'HK$'}${money(x.amount)}</b><button data-del-exp="${x.id}" class="danger">刪除</button></div>`).join(''):'<p class="small">尚未有支出紀錄。</p>';
-document.querySelectorAll('[data-del-exp]').forEach(b=>b.onclick=()=>{data.expenses=data.expenses.filter(x=>x.id!==Number(b.dataset.delExp));save()})}
-function renderPacking(){let done=data.packing.filter(x=>x.done).length,total=data.packing.length;document.querySelector('#packprogress').innerHTML=`<p>${done}/${total} 項已完成（${total?Math.round(done/total*100):0}%）</p><div class="progress"><i style="width:${total?done/total*100:0}%"></i></div>`;document.querySelector('#packinglist').innerHTML=['重要文件','衣物','用品','電子用品','個人用品','其他'].map(c=>{let a=data.packing.filter(x=>x.category===c);return a.length?`<h3>${c}</h3>`+a.map(x=>`<div class="item"><input type="checkbox" data-check="${x.id}" ${x.done?'checked':''} style="width:auto;margin:0"><span class="${x.done?'done':''}">${esc(x.name)}</span><button data-edit="${x.id}">編輯</button><button class="danger" data-del-pack="${x.id}">刪除</button></div>`).join(''):''}).join('');
-document.querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{let x=data.packing.find(x=>x.id===Number(b.dataset.check));x.done=b.checked;save()});document.querySelectorAll('[data-del-pack]').forEach(b=>b.onclick=()=>{data.packing=data.packing.filter(x=>x.id!==Number(b.dataset.delPack));save()});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let x=data.packing.find(x=>x.id===Number(b.dataset.edit)),v=prompt('修改行李項目',x.name);if(v&&v.trim()){x.name=v.trim();save()}})}
-function render(){renderDay();renderExpenses();renderPacking()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab))});
-document.querySelector('#addexpense').onclick=()=>{let item=document.querySelector('#ename').value,amount=Number(document.querySelector('#amount').value);if(!item.trim()||amount<=0)return alert('請輸入項目及有效金額');data.expenses.push({id:Date.now(),date:document.querySelector('#edate').value,item,amount,currency:document.querySelector('#currency').value,category:document.querySelector('#ecat').value,payer:document.querySelector('#payer').value});document.querySelector('#ename').value='';document.querySelector('#amount').value='';save()};
-document.querySelector('#rate').onchange=e=>{data.rate=Number(e.target.value)||0;save()};
-document.querySelector('#additem').onclick=()=>{let name=document.querySelector('#newitem').value.trim();if(!name)return;data.packing.push({id:Date.now(),name,category:document.querySelector('#packcat').value,done:false});document.querySelector('#newitem').value='';save()};
-document.querySelector('#export').onclick=()=>{let payload={app:'hokkaido-winter-2027',version:1,exportedAt:new Date().toISOString(),data};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hokkaido-winter-2027-backup.json';a.click();URL.revokeObjectURL(url);document.querySelector('#backupmsg').textContent='備份檔已產生，請確認下載完成。'};
-document.querySelector('#choosefile').onclick=()=>document.querySelector('#file').click();
-document.querySelector('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(obj.app!=='hokkaido-winter-2027'||!obj.data||!Array.isArray(obj.data.expenses)||!Array.isArray(obj.data.packing))throw Error('格式不符');if(!confirm('還原會取代目前的旅費及行李資料，確定繼續？'))return;data={...initial,...obj.data};save();document.querySelector('#backupmsg').textContent='還原成功！目前資料已更新。'}catch(err){alert('無法還原：請選擇本網站匯出的有效 JSON 備份檔。')}finally{e.target.value=''}};
-render();
-</script></body></html>
+const defaults={days:initialDays,expenses:[],packing:["護照","銀包／信用卡","手機及充電器","厚外套","保暖內衣","手套","頸巾","冷帽","防水鞋／雪靴","襪子","暖包","滑雪用品／預約資料","常備藥物"],places:["札幌","小樽運河","小樽滑雪場","洞爺湖","函館"],};
+let data;
+function load(){try{data=JSON.parse(localStorage.getItem("hokkaido2027data"))||structuredClone(defaults)}catch(e){data=structuredClone(defaults)}}
+function save(){try{localStorage.setItem("hokkaido2027data",JSON.stringify(data))}catch(e){alert("本機儲存失敗，請立即匯出 JSON 備份。")}}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+document.querySelectorAll(".tabs button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===b.dataset.tab));}));
+let activeDay=0;
+function renderDays(){document.getElementById("dayButtons").innerHTML=data.days.map((d,i)=>`<button class="daybtn ${i===activeDay?"active":""}" onclick="activeDay=${i};renderDays()">${d.date}<br>${d.weekday}</button>`).join("");let d=data.days[activeDay];document.getElementById("dayTitle").innerHTML=`<h3>${esc(d.title)}</h3><div class="muted">2027年1月${d.date.slice(2)}日（星期${d.weekday}）</div>`;document.getElementById("schedule").innerHTML=d.items.map((it,i)=>`<div class="item"><div class="row"><b>${esc(it.time||"時間待定")}　${esc(it.name)}</b><div class="actions"><button class="small" onclick="editSchedule(${i})">編輯</button><button class="small danger" onclick="deleteSchedule(${i})">刪除</button></div></div>${it.note?`<p>${esc(it.note)}</p>`:""}</div>`).join("")||'<p class="muted">尚未安排，按「新增行程」加入。</p>'}
+function openScheduleForm(){document.getElementById("scheduleForm").classList.remove("hidden");document.getElementById("scheduleFormTitle").textContent="新增行程";["scheduleId","scheduleTime","scheduleName","scheduleNote"].forEach(x=>document.getElementById(x).value="")}
+function closeScheduleForm(){document.getElementById("scheduleForm").classList.add("hidden")}
+function editSchedule(i){let x=data.days[activeDay].items[i];openScheduleForm();document.getElementById("scheduleFormTitle").textContent="修改行程";document.getElementById("scheduleId").value=i;document.getElementById("scheduleTime").value=x.time;document.getElementById("scheduleName").value=x.name;document.getElementById("scheduleNote").value=x.note;document.getElementById("scheduleForm").scrollIntoView({behavior:"smooth"})}
+function saveSchedule(){let name=document.getElementById("scheduleName").value.trim();if(!name)return alert("請輸入地點或活動名稱");let i=document.getElementById("scheduleId").value;let obj={time:document.getElementById("scheduleTime").value,name,note:document.getElementById("scheduleNote").value};if(i==="")data.days[activeDay].items.push(obj);else data.days[activeDay].items[+i]=obj;save();renderDays();closeScheduleForm()}
+function deleteSchedule(i){if(confirm("確定刪除此行程？")){data.days[activeDay].items.splice(i,1);save();renderDays()}}
+function addExpense(){let item=document.getElementById("expenseItem").value.trim(),amount=Number(document.getElementById("expenseAmount").value);if(!item||!(amount>0))return alert("請輸入項目及有效金額");data.expenses.push({id:Date.now(),date:document.getElementById("expenseDate").value,item,category:document.getElementById("expenseCategory").value,amount,currency:document.getElementById("expenseCurrency").value,payer:document.getElementById("expensePayer").value});document.getElementById("expenseItem").value="";document.getElementById("expenseAmount").value="";save();renderExpenses()}
+function renderExpenses(){let h=data.expenses.filter(x=>x.currency==="HKD").reduce((a,x)=>a+x.amount,0),j=data.expenses.filter(x=>x.currency==="JPY").reduce((a,x)=>a+x.amount,0);document.getElementById("totalHKD").textContent="HK$"+h.toFixed(2);document.getElementById("totalJPY").textContent="¥"+j.toLocaleString("en",{maximumFractionDigits:2});document.getElementById("expenseList").innerHTML=data.expenses.map(x=>`<div class="item"><div class="row"><b>${esc(x.item)} · ${esc(x.currency)} ${Number(x.amount).toLocaleString()}</b><button class="small danger" onclick="deleteExpense(${x.id})">刪除</button></div><p>${esc(x.date)} · ${esc(x.category)} · 付款：${esc(x.payer)}</p></div>`).join("")||'<p class="muted">尚未有記帳紀錄。</p>'}
+function deleteExpense(id){if(confirm("確定刪除此紀錄？")){data.expenses=data.expenses.filter(x=>x.id!==id);save();renderExpenses()}}
+function addPacking(){let v=document.getElementById("packingInput").value.trim();if(!v)return;data.packing.push({name:v,done:false});document.getElementById("packingInput").value="";save();renderPacking()}
+function renderPacking(){data.packing=data.packing.map(x=>typeof x==="string"?{name:x,done:false}:x);document.getElementById("packingCount").textContent=data.packing.filter(x=>x.done).length+" / "+data.packing.length+" 件已完成";document.getElementById("packingList").innerHTML=data.packing.map((x,i)=>`<div class="checkrow ${x.done?"done":""}"><input type="checkbox" ${x.done?"checked":""} onchange="togglePacking(${i},this.checked)"><span style="flex:1">${esc(x.name)}</span><button class="small danger" onclick="deletePacking(${i})">刪除</button></div>`).join("")}
+function togglePacking(i,v){data.packing[i].done=v;save();renderPacking()}function deletePacking(i){data.packing.splice(i,1);save();renderPacking()}
+function addPlace(){let v=document.getElementById("placeInput").value.trim();if(!v)return;data.places.push({name:v,done:false});document.getElementById("placeInput").value="";save();renderPlaces()}
+function renderPlaces(){data.places=data.places.map(x=>typeof x==="string"?{name:x,done:false}:x);document.getElementById("placeList").innerHTML=data.places.map((x,i)=>`<div class="checkrow ${x.done?"done":""}"><input type="checkbox" ${x.done?"checked":""} onchange="togglePlace(${i},this.checked)"><span style="flex:1">${esc(x.name)}</span><button class="small danger" onclick="deletePlace(${i})">刪除</button></div>`).join("")}
+function togglePlace(i,v){data.places[i].done=v;save();renderPlaces()}function deletePlace(i){data.places.splice(i,1);save();renderPlaces()}
+function exportBackup(){let blob=new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="hokkaido-winter-2027-backup.json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url)}
+function importBackup(){let f=document.getElementById("importFile").files[0];if(!f)return alert("請先選擇 JSON 備份檔");let r=new FileReader();r.onload=()=>{try{let obj=JSON.parse(r.result),d=obj.data||obj;if(!d.days||!d.expenses||!d.packing||!d.places)throw Error();if(!confirm("匯入會取代目前資料，確定繼續？"))return;data=d;save();renderAll();alert("還原成功！")}catch(e){alert("檔案格式不正確，未能還原。")}};r.readAsText(f)}
+function resetData(){if(confirm("確定恢復初始資料？目前資料會被取代，建議先匯出備份。")){data=structuredClone(defaults);save();renderAll()}}
+function renderAll(){renderDays();renderExpenses();renderPacking();renderPlaces()}
+load();renderAll();
+</script>
+</body></html>
