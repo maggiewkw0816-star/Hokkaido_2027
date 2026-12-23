@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北海道冬日旅行 2027</title>
+<style>
+:root{--ink:#244b6a;--blue:#dceffa;--pale:#f2f8fc;--line:#d7e6ef;--accent:#5798c2}
+*{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:#243746;font:16px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}
+header{background:linear-gradient(145deg,#dceffa,#f4f9fd);padding:26px 18px 20px;text-align:center;color:var(--ink)}
+header h1{margin:8px 0 2px;font-size:clamp(25px,6vw,38px)}header p{margin:0;color:#55758c}
+main{max-width:900px;margin:auto;padding:16px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+button,.tab{border:1px solid var(--line);border-radius:13px;background:white;padding:11px 12px;color:var(--ink);font:inherit;cursor:pointer}
+.tab.active,button.primary{background:#dceffa;border-color:#9fc8e1;font-weight:700}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #244b6a0a}
+h2{font-size:21px;color:var(--ink);margin:4px 0 12px}h3{font-size:17px;color:var(--ink);margin:4px 0}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;margin:4px 0 10px}
+label{font-size:13px;color:#58758a} .row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.small{font-size:13px;color:#718696}.money{font-size:27px;font-weight:750;color:var(--ink)}
+.item{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #edf2f6}.item:last-child{border:0}
+.item span{flex:1}.done{text-decoration:line-through;color:#91a1ac}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.danger{color:#a43d3d}.hidden{display:none}
+.progress{height:9px;background:#e6f0f6;border-radius:20px;overflow:hidden}.progress i{display:block;height:100%;background:#5798c2}
+footer{text-align:center;color:#8aa0af;font-size:12px;padding:24px}
+@media(min-width:650px){.tabs{grid-template-columns:repeat(5,1fr)}}
+</style></head>
+<body>
+<header><div>❄ HOKKAIDO · WINTER TRIP 2027</div><h1>北海道冬日物語</h1><p>2027.01.08（五）— 01.15（五）｜Maggie・Judy・CC</p></header>
+<main>
+<nav class="tabs">
+<button class="tab active" data-tab="plan">每日行程</button><button class="tab" data-tab="stay">航班住宿</button><button class="tab" data-tab="money">旅費記帳</button><button class="tab" data-tab="packing">行李準備</button><button class="tab" data-tab="backup">備份還原</button>
+</nav>
+<section id="plan">
+<div class="card"><h2>📅 每日行程</h2><label>選擇日期</label><select id="day"></select><div id="daydetail"></div></div>
+</section>
+<section id="stay" class="hidden">
+<div class="card"><h2>✈ 航班資訊</h2><h3>去程｜大灣區航空 HB2882</h3><p>2027年1月8日（星期五）香港 → 札幌新千歲機場</p><p class="small">起飛及抵達時間、航廈、行李限額待補。</p><hr><h3>回程｜大灣區航空 HB2883</h3><p>2027年1月15日（星期五）札幌新千歲機場 → 香港</p><p class="small">起飛及抵達時間、航廈、行李限額待補。</p></div>
+<div class="card"><h2>🏨 住宿安排</h2><p><b>格蘭貝爾札幌酒店</b><br>1/8–1/12｜4晚｜HK$8,555</p><p><b>函館世紀濱海酒店</b><br>1/12–1/13｜1晚｜HK$1,848</p><p><b>格蘭貝爾札幌酒店</b><br>1/13–1/15｜2晚｜HK$3,615</p><hr><div class="money">總住宿費 HK$14,018</div><p class="small">平均每人 HK$4,672.67｜3人、7晚</p></div>
+</section>
+<section id="money" class="hidden">
+<div class="card"><h2>💰 旅費總覽</h2><div class="money" id="grandtotal">HK$0.00</div><p id="totals" class="small">HKD 0.00 · JPY ¥0</p><label>匯率：1 JPY = HKD</label><input id="rate" type="number" step="0.0001" value="0.053"></div>
+<div class="card"><h2>新增開支</h2><label>日期</label><input id="edate" type="date" value="2027-01-08"><label>項目</label><input id="ename" placeholder="例如：晚餐、JR 車票"><div class="row"><div><label>分類</label><select id="ecat"><option>餐飲</option><option>住宿</option><option>交通</option><option>門票</option><option>伴手禮</option><option>購物</option><option>其他</option></select></div><div><label>付款人</label><select id="payer"><option>Maggie</option><option>Judy</option><option>CC</option></select></div></div><div class="row"><div><label>金額</label><input id="amount" type="number" min="0" step="0.01" placeholder="0"></div><div><label>幣別</label><select id="currency"><option>JPY</option><option>HKD</option></select></div></div><button class="primary" id="addexpense">＋ 新增支出</button></div>
+<div class="card"><h2>支出紀錄</h2><div id="expenses"></div></div>
+</section>
+<section id="packing" class="hidden">
+<div class="card"><h2>🧳 行李準備</h2><div id="packprogress"></div><div class="row"><input id="newitem" placeholder="新增行李項目"><button class="primary" id="additem" style="flex:0 0 auto">新增</button></div><label>分類</label><select id="packcat"><option>重要文件</option><option>衣物</option><option>用品</option><option>電子用品</option><option>個人用品</option><option>其他</option></select><div id="packinglist"></div></div>
+</section>
+<section id="backup" class="hidden">
+<div class="card"><h2>💾 資料備份及還原</h2><p>將目前這個瀏覽器儲存的旅費及行李資料匯出成 JSON 檔案。更換手機或瀏覽器前，請先下載備份。</p><div class="actions"><button class="primary" id="export">⬇ 匯出備份 JSON</button><button id="choosefile">⬆ 選擇備份檔還原</button><input id="file" type="file" accept=".json,application/json" class="hidden"></div><p class="small">還原會以備份檔內容取代目前的旅費及行李資料。建議先匯出目前資料再還原。</p><div id="backupmsg" class="small" role="status"></div></div>
+<div class="card"><h3>資料儲存說明</h3><p class="small">資料儲存在目前裝置的瀏覽器中。此模式不會自動同步至其他手機，也不會自動上傳雲端。請妥善保管 JSON 備份檔。</p></div>
+</section>
+<footer>❄ HOKKAIDO WINTER DIARY · 個人使用模式</footer>
+</main>
+<script>
+const KEY='hokkaido-winter-2027-v1';
+const initial={expenses:[],packing:[
+['護照','重要文件'],['機票及酒店預訂資料','重要文件'],['羽絨外套','衣物'],['保暖內衣','衣物'],['防水雪靴','衣物'],['手套、頸巾、冷帽','衣物'],['暖包','用品'],['充電器及充電寶','電子用品'],['轉插及日本 SIM 卡','電子用品'],['個人藥物及護膚品','個人用品']
+].map((x,i)=>({id:i+1,name:x[0],category:x[1],done:false})),rate:0.053};
+let data=load();
+function load(){try{return {...initial,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return structuredClone(initial)}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+const days=[
+['1/8（五）','札幌','抵達北海道・札幌初體驗','格蘭貝爾札幌酒店',[['抵達新千歲機場','飛機／JR','待補','入境及領取行李'],['前往札幌市區','JR 快速列車','約40分鐘','前往酒店及寄存行李'],['札幌市區自由活動','步行／地鐵','彈性安排','晚餐及市區觀光']]],
+['1/9（六）','札幌','札幌市區觀光','格蘭貝爾札幌酒店',[['北海道神宮','地鐵／步行','約60分鐘','參拜及欣賞雪景'],['圓山公園','步行','約45分鐘','冬日森林散步'],['大通公園及札幌電視塔','地鐵／步行','約90分鐘','市中心打卡及夜景']]],
+['1/10（日）','小樽','小樽浪漫雪景一日遊','格蘭貝爾札幌酒店',[['札幌前往小樽','JR','約35–50分鐘','前往小樽站'],['堺町通商店街','步行','約90分鐘','玻璃工藝、甜品及購物'],['小樽運河','步行','約45分鐘','運河雪景打卡'],['小樽音樂盒堂','步行','約45分鐘','參觀及購物']]],
+['1/11（一）','小樽','小樽冬日滑雪日','格蘭貝爾札幌酒店',[['前往滑雪場','巴士／接駁車','待確認','確認雪場及接駁'],['滑雪體驗','滑雪場','半天至全天','租借雪具、上課及滑雪'],['返回札幌','巴士／接駁車','待確認','休息及晚餐']]],
+['1/12（二）','洞爺湖','洞爺湖雪景之旅','函館世紀濱海酒店',[['札幌退房','步行','約30分鐘','整理行李及退房'],['札幌前往洞爺湖','JR／巴士','待確認','前往洞爺湖區域'],['洞爺湖觀光','巴士／步行','約2–3小時','湖畔及展望景點'],['前往函館','JR／巴士','待確認','移動至函館並入住']]],
+['1/13（三）','函館／札幌','函館港灣及返回札幌','格蘭貝爾札幌酒店',[['函館朝市','步行','約60分鐘','海鮮早餐及市場探索'],['金森紅磚倉庫','步行／巴士','約60–90分鐘','港灣散步及購物'],['函館山','巴士／纜車','約90分鐘','夜景視天氣安排'],['返回札幌','JR','待確認','長途移動及入住']]],
+['1/14（四）','札幌','札幌最後購物日','格蘭貝爾札幌酒店',[['札幌市區購物','步行／地鐵','約2小時','狸小路及商場'],['二條市場','步行','約60分鐘','海鮮及美食'],['自由活動','步行／地鐵','彈性安排','伴手禮及最後打卡']]],
+['1/15（五）','札幌','整理行李・返回香港','退房／返程',[['酒店退房','步行','待確認','整理行李及退房'],['前往新千歲機場','JR／巴士','約40–50分鐘','預留登機時間'],['HB2883 回程','飛機','航班時間待補','返回香港']]]
+];
+const daySel=document.querySelector('#day');days.forEach((d,i)=>daySel.add(new Option(`${d[0]} · ${d[1]}`,i)));
+daySel.addEventListener('change',renderDay);
+function renderDay(){let d=days[+daySel.value];document.querySelector('#daydetail').innerHTML=`<h3>${d[2]}</h3><p class="small">住宿：${d[3]}</p>`+d[4].map((e,i)=>`<div class="item"><span><b>${i+1}. ${e[0]}</b><br><small>${e[1]} · ${e[2]}<br>${e[3]}</small></span></div>`).join('')}
+function money(n){return Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function renderExpenses(){let h=data.expenses.filter(x=>x.currency==='HKD').reduce((s,x)=>s+x.amount,0),j=data.expenses.filter(x=>x.currency==='JPY').reduce((s,x)=>s+x.amount,0),r=Number(data.rate)||0;document.querySelector('#grandtotal').textContent='HK$'+money(h+j*r);document.querySelector('#totals').textContent=`HKD ${money(h)} · JPY ¥${j.toLocaleString()}`;document.querySelector('#rate').value=data.rate;
+document.querySelector('#expenses').innerHTML=data.expenses.length?data.expenses.map(x=>`<div class="item"><span><b>${esc(x.item)}</b><br><small>${x.date} · ${esc(x.category)} · ${x.payer}</small></span><b>${x.currency==='JPY'?'¥':'HK$'}${money(x.amount)}</b><button data-del-exp="${x.id}" class="danger">刪除</button></div>`).join(''):'<p class="small">尚未有支出紀錄。</p>';
+document.querySelectorAll('[data-del-exp]').forEach(b=>b.onclick=()=>{data.expenses=data.expenses.filter(x=>x.id!==Number(b.dataset.delExp));save()})}
+function renderPacking(){let done=data.packing.filter(x=>x.done).length,total=data.packing.length;document.querySelector('#packprogress').innerHTML=`<p>${done}/${total} 項已完成（${total?Math.round(done/total*100):0}%）</p><div class="progress"><i style="width:${total?done/total*100:0}%"></i></div>`;document.querySelector('#packinglist').innerHTML=['重要文件','衣物','用品','電子用品','個人用品','其他'].map(c=>{let a=data.packing.filter(x=>x.category===c);return a.length?`<h3>${c}</h3>`+a.map(x=>`<div class="item"><input type="checkbox" data-check="${x.id}" ${x.done?'checked':''} style="width:auto;margin:0"><span class="${x.done?'done':''}">${esc(x.name)}</span><button data-edit="${x.id}">編輯</button><button class="danger" data-del-pack="${x.id}">刪除</button></div>`).join(''):''}).join('');
+document.querySelectorAll('[data-check]').forEach(b=>b.onchange=()=>{let x=data.packing.find(x=>x.id===Number(b.dataset.check));x.done=b.checked;save()});document.querySelectorAll('[data-del-pack]').forEach(b=>b.onclick=()=>{data.packing=data.packing.filter(x=>x.id!==Number(b.dataset.delPack));save()});document.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let x=data.packing.find(x=>x.id===Number(b.dataset.edit)),v=prompt('修改行李項目',x.name);if(v&&v.trim()){x.name=v.trim();save()}})}
+function render(){renderDay();renderExpenses();renderPacking()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==b.dataset.tab))});
+document.querySelector('#addexpense').onclick=()=>{let item=document.querySelector('#ename').value,amount=Number(document.querySelector('#amount').value);if(!item.trim()||amount<=0)return alert('請輸入項目及有效金額');data.expenses.push({id:Date.now(),date:document.querySelector('#edate').value,item,amount,currency:document.querySelector('#currency').value,category:document.querySelector('#ecat').value,payer:document.querySelector('#payer').value});document.querySelector('#ename').value='';document.querySelector('#amount').value='';save()};
+document.querySelector('#rate').onchange=e=>{data.rate=Number(e.target.value)||0;save()};
+document.querySelector('#additem').onclick=()=>{let name=document.querySelector('#newitem').value.trim();if(!name)return;data.packing.push({id:Date.now(),name,category:document.querySelector('#packcat').value,done:false});document.querySelector('#newitem').value='';save()};
+document.querySelector('#export').onclick=()=>{let payload={app:'hokkaido-winter-2027',version:1,exportedAt:new Date().toISOString(),data};let blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='hokkaido-winter-2027-backup.json';a.click();URL.revokeObjectURL(url);document.querySelector('#backupmsg').textContent='備份檔已產生，請確認下載完成。'};
+document.querySelector('#choosefile').onclick=()=>document.querySelector('#file').click();
+document.querySelector('#file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let obj=JSON.parse(await f.text());if(obj.app!=='hokkaido-winter-2027'||!obj.data||!Array.isArray(obj.data.expenses)||!Array.isArray(obj.data.packing))throw Error('格式不符');if(!confirm('還原會取代目前的旅費及行李資料，確定繼續？'))return;data={...initial,...obj.data};save();document.querySelector('#backupmsg').textContent='還原成功！目前資料已更新。'}catch(err){alert('無法還原：請選擇本網站匯出的有效 JSON 備份檔。')}finally{e.target.value=''}};
+render();
+</script></body></html>
